@@ -45,6 +45,8 @@ spec:
               value: "Asia/Kolkata"
             - name: MAX_VNC_SESSIONS
               valueFrom: { configMapKeyRef: { name: qa-infinity-config, key: MAX_VNC_SESSIONS } }
+            - name: RUNNER_HARD_KILL_MS
+              valueFrom: { configMapKeyRef: { name: qa-infinity-config, key: RUNNER_HARD_KILL_MS } }
           ports:
             - containerPort: 6080
             - containerPort: 5001 # internal runner API — qa-api calls this via RUNNER_URL

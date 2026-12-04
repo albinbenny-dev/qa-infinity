@@ -149,6 +149,7 @@ services:
     restart: unless-stopped
     environment:
       - TZ=Asia/Kolkata
+      - RUNNER_HARD_KILL_MS=${RUNNER_HARD_KILL_MS:-900000}
       - MAX_VNC_SESSIONS=${MAX_VNC_SESSIONS:-6}
     shm_size: '256m'   # Chrome uses /tmp via --disable-dev-shm-usage; 256m covers Selenium fallback needs
     init: true         # Use tini as PID 1 to reap zombie processes from Chrome/Selenium workers

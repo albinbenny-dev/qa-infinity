@@ -79,6 +79,9 @@ smtp:
 # ── Runner (.env: PLAYWRIGHT_WORKERS, MAX_VNC_SESSIONS) ──────────────────
 playwrightWorkers: 2
 maxVncSessions: 6
+# Max ms a single script may run before the runner kills it (default 15 min).
+# If raised above ~1700000, also raise the proxy timeouts in templates/configmap-nginx.yaml.
+runnerHardKillMs: 900000
 
 # ── Upload / retention (.env: MAX_UPLOAD_BYTES, RETENTION_*) ─────────────
 maxUploadBytes: 52428800
