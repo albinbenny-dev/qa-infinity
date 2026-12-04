@@ -35,6 +35,7 @@ data:
   RUNNER_CONTAINER_NAME: "qa-runner"
   PLAYWRIGHT_WORKERS: {{ .Values.playwrightWorkers | quote }}
   MAX_VNC_SESSIONS: {{ .Values.maxVncSessions | quote }}
+  RUNNER_HARD_KILL_MS: {{ .Values.runnerHardKillMs | default 900000 | quote }}
   MAX_UPLOAD_BYTES: {{ .Values.maxUploadBytes | quote }}
 
   RETENTION_RUNRESULT_DAYS: {{ .Values.retention.runResultDays | quote }}

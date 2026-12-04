@@ -675,7 +675,12 @@ const server = http.createServer(async (req, res) => {
       sendLine(vncClaim ? { type: 'vnc-session', token: vncClaim.token } : { type: 'vnc-busy' });
     }
 
-    const HARD_KILL_MS = Number(process.env.RUNNER_HARD_KILL_MS) || 900_000;
+    // Per-script wall-clock limit. Default 15 min; override with RUNNER_HARD_KILL_MS (milliseconds).
+    // Invalid / non-positive values fall back to the default. Keep nginx proxy_read_timeout above this.
+    const HARD_KILL_MS = (() => {
+      const v = Number(process.env.RUNNER_HARD_KILL_MS);
+      return Number.isFinite(v) && v >= 60_000 ? v : 900_000;
+    })();
     let proc;
     let procDone = false;
 
